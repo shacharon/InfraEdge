@@ -1,0 +1,427 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Alice Johnson",
+      "email": "alice@example.com",
+      "password": "alice123",
+      "token": "tok-alice-a1b2c3"
+    },
+    {
+      "id": "2",
+      "name": "Bob Smith",
+      "email": "bob@example.com",
+      "password": "bob123",
+      "token": "tok-bob-d4e5f6"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Redesign the onboarding flow",
+      "status": "todo",
+      "priority": "high",
+      "userId": 1
+    },
+    {
+      "id": "2",
+      "title": "Fix date picker bug in Safari",
+      "status": "done",
+      "priority": "low",
+      "userId": 1
+    },
+    {
+      "id": "3",
+      "title": "Write unit tests for AuthService",
+      "status": "todo",
+      "priority": "medium",
+      "userId": 1
+    },
+    {
+      "id": "4",
+      "title": "Update third-party dependencies",
+      "status": "done",
+      "priority": "low",
+      "userId": 1
+    },
+    {
+      "id": "5",
+      "title": "Set up CI pipeline",
+      "status": "in-progress",
+      "priority": "medium",
+      "userId": 1
+    },
+    {
+      "id": "6",
+      "title": "Migrate dashboard to standalone components",
+      "status": "todo",
+      "priority": "high",
+      "userId": 2
+    },
+    {
+      "id": "8",
+      "title": "Performance audit — initial load time",
+      "status": "todo",
+      "priority": "low",
+      "userId": 2
+    },
+    {
+      "title": "mo22",
+      "status": "in-progress",
+      "priority": "high",
+      "userId": "1",
+      "id": "XpA4XSDXEEs"
+    },
+    {
+      "title": "E2E Happy Path Task - 1780655620832",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "QXviK6d0lJM"
+    },
+    {
+      "title": "E2E Happy Path Task - 1780655676591",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "T5JZHGqICdg"
+    },
+    {
+      "title": "E2E Happy Path Task - 1780655819583",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "ntInEvZshy8"
+    },
+    {
+      "title": "Delete Task 1780656018605",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "gMkqmXm1fWg"
+    },
+    {
+      "title": "Updated Task 1780656018697",
+      "status": "in-progress",
+      "priority": "medium",
+      "userId": "1",
+      "id": "HmwDbB5RhsE"
+    },
+    {
+      "title": "Filter High 1780656018733",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "Mc7hPnyyIB4"
+    },
+    {
+      "title": "Filter Medium 1780656018733",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "j5xlJJjwl0c"
+    },
+    {
+      "title": "Filter Low 1780656018733",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "JJL0oSHlAo8"
+    },
+    {
+      "title": "Filter High 1780656078047",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "iLzxXg5OafM"
+    },
+    {
+      "title": "Updated Task 1780656078181",
+      "status": "in-progress",
+      "priority": "medium",
+      "userId": "1",
+      "id": "yoZ5QA46gXY"
+    },
+    {
+      "title": "Filter Medium 1780656078047",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "2mSgmioIjKc"
+    },
+    {
+      "title": "Filter Low 1780656078047",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "BC0ntUChCg8"
+    },
+    {
+      "title": "Filter High 1780656221340",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "AluFSKhO_tY"
+    },
+    {
+      "title": "E2E CRUD Test - Edited 1780656221063",
+      "status": "in-progress",
+      "priority": "medium",
+      "userId": "1",
+      "id": "p7Y8F7l-V_8"
+    },
+    {
+      "title": "E2E Happy Path Task - 1780656215844",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "OGQuGPCS7ls"
+    },
+    {
+      "title": "Filter Medium 1780656221340",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "YpZEcy_HvKE"
+    },
+    {
+      "title": "Valid Task Title",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "VI-wVbrOOnI"
+    },
+    {
+      "title": "Filter Low 1780656221340",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "oonPTVbCmiY"
+    },
+    {
+      "title": "Task High Priority 1780656232430",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "NtNBXIer-bc"
+    },
+    {
+      "title": "Backend API Integration 1780656235235",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "6AEepmTb-bs"
+    },
+    {
+      "title": "Task Medium Priority 1780656232430",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "Q7G7kiO9SAs"
+    },
+    {
+      "title": "Updated Task 1780656238083",
+      "status": "in-progress",
+      "priority": "medium",
+      "userId": "1",
+      "id": "45XYhuZ-vHw"
+    },
+    {
+      "title": "Task Low Priority 1780656232430",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "Z7PFZq4Lufk"
+    },
+    {
+      "title": "Frontend Dashboard 1780656235235",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "W18vo4SjVe4"
+    },
+    {
+      "title": "Database Schema 1780656235235",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "bFJ7UlfQoSE"
+    },
+    {
+      "title": "Filter High 1780656271460",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "PA_OfaIOKL8"
+    },
+    {
+      "title": "E2E Happy Path Task - 1780656269078",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "bwPB-MyQ1c0"
+    },
+    {
+      "title": "E2E CRUD Test - Edited 1780656271519",
+      "status": "in-progress",
+      "priority": "medium",
+      "userId": "1",
+      "id": "VLqkd9uLhp4"
+    },
+    {
+      "title": "Filter Medium 1780656271460",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "P39k80W1P-w"
+    },
+    {
+      "title": "Valid Task Title",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "S5bg5yfqT24"
+    },
+    {
+      "title": "Filter Low 1780656271460",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "nb2NuzTBA2E"
+    },
+    {
+      "title": "Backend API Integration 1780656280058",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "PLkFNp8l9ZU"
+    },
+    {
+      "title": "Updated Task 1780656282263",
+      "status": "in-progress",
+      "priority": "medium",
+      "userId": "1",
+      "id": "BC3F3CrpyL0"
+    },
+    {
+      "title": "Frontend Dashboard 1780656280058",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "O5jspi2EnVQ"
+    },
+    {
+      "title": "Task High Priority 1780656285396",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "lDeB5xn-DPQ"
+    },
+    {
+      "title": "Database Schema 1780656280058",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "PmGbMVLTRNc"
+    },
+    {
+      "title": "Task Medium Priority 1780656285396",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "1bJiLAci35c"
+    },
+    {
+      "title": "Task Low Priority 1780656285396",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "iyijjqAF1Kg"
+    },
+    {
+      "title": "Filter High 1780656329656",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "_ON1NM5vH4Y"
+    },
+    {
+      "title": "E2E Happy Path Task - 1780656328376",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "gjfKdNV_8Lw"
+    },
+    {
+      "title": "Filter Medium 1780656329656",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "64Xo6vuF9sc"
+    },
+    {
+      "title": "Valid Task Title",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "ziHIaeiW--U"
+    },
+    {
+      "title": "Filter Low 1780656329656",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "_v3Po6dM7yg"
+    },
+    {
+      "title": "Task High Priority 1780656337259",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "OCfPWoRk3YY"
+    },
+    {
+      "title": "Backend API Integration 1780656337893",
+      "status": "todo",
+      "priority": "high",
+      "userId": "1",
+      "id": "SrDWY17A6Bs"
+    },
+    {
+      "title": "Updated Task 1780656339447",
+      "status": "in-progress",
+      "priority": "medium",
+      "userId": "1",
+      "id": "f-1kEkMeh5o"
+    },
+    {
+      "title": "Task Medium Priority 1780656337259",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "Gr65QVmb9U0"
+    },
+    {
+      "title": "Frontend Dashboard 1780656337893",
+      "status": "todo",
+      "priority": "medium",
+      "userId": "1",
+      "id": "ggoUa87nE0M"
+    },
+    {
+      "title": "Task Low Priority 1780656337259",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "E46Vw2MJlHM"
+    },
+    {
+      "title": "Database Schema 1780656337893",
+      "status": "todo",
+      "priority": "low",
+      "userId": "1",
+      "id": "ii3mFaGIC3k"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,47 @@
+<!-- Kanban Board -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+  <!-- TODO Column -->
+  <app-kanban-column
+    [title]="COLUMN_TITLES[TASK_STATUS.TODO]"
+    [tasks]="todoTasks()"
+    [status]="TASK_STATUS.TODO"
+    (taskClicked)="onEdit($event)"
+    (addClicked)="onAdd($event)"
+    (taskStatusChanged)="onStatusChange($event)"
+    (taskDeleteClicked)="onDelete($event)"
+  />
+
+  <!-- IN PROGRESS Column -->
+  <app-kanban-column
+    [title]="COLUMN_TITLES[TASK_STATUS.IN_PROGRESS]"
+    [tasks]="inProgressTasks()"
+    [status]="TASK_STATUS.IN_PROGRESS"
+    (taskClicked)="onEdit($event)"
+    (addClicked)="onAdd($event)"
+    (taskStatusChanged)="onStatusChange($event)"
+    (taskDeleteClicked)="onDelete($event)"
+  />
+
+  <!-- DONE Column -->
+  <app-kanban-column
+    [title]="COLUMN_TITLES[TASK_STATUS.DONE]"
+    [tasks]="doneTasks()"
+    [status]="TASK_STATUS.DONE"
+    (taskClicked)="onEdit($event)"
+    (addClicked)="onAdd($event)"
+    (taskStatusChanged)="onStatusChange($event)"
+    (taskDeleteClicked)="onDelete($event)"
+  />
+</div>
+
+<!-- Delete Confirmation Dialog -->
+@if (taskToDelete()) {
+  <app-confirm-dialog
+    title="מחיקת משימה"
+    [message]="deleteMessage()"
+    confirmText="מחק"
+    cancelText="ביטול"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+}

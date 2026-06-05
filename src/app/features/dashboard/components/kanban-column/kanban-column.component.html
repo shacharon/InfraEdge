@@ -1,0 +1,44 @@
+<!-- Kanban Column -->
+<div class="bg-[#faf8f4] rounded-xl border border-gray-200/70 p-3 h-full min-h-[480px]">
+  <!-- Column Header -->
+  <div class="flex items-center justify-between mb-4 px-1">
+    <!-- Add button -->
+    <button
+      type="button"
+      (click)="onAddClick()"
+      class="flex items-center gap-1 text-gray-400 hover:text-orange-500 transition-colors"
+      aria-label="הוסף משימה"
+    >
+      <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gray-200/70 text-gray-500 text-sm leading-none">+</span>
+      <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white border border-gray-200 text-xs font-medium text-gray-500">
+        {{ tasks.length }}
+      </span>
+    </button>
+
+    <!-- Title + status dot -->
+    <div class="flex items-center gap-2">
+      <h2 class="text-sm font-semibold text-gray-700">{{ title }}</h2>
+      <span [class]="'inline-block w-2 h-2 rounded-full ' + getStatusDotClass()"></span>
+    </div>
+  </div>
+
+  <!-- Tasks List -->
+  <div class="space-y-3">
+    @if (tasks.length === 0) {
+      <!-- Empty State -->
+      <div class="flex items-center justify-center py-10">
+        <p class="text-xs text-gray-400">אין משימות בעמודה זו</p>
+      </div>
+    } @else {
+      <!-- Task Cards -->
+      @for (task of tasks; track task.id) {
+        <app-task-card
+          [task]="task"
+          (clicked)="onTaskClick(task)"
+          (statusChanged)="onStatusChange(task, $event)"
+          (deleteClicked)="onDelete(task)"
+        />
+      }
+    }
+  </div>
+</div>

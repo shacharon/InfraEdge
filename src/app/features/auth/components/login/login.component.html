@@ -1,0 +1,132 @@
+<!-- Login Page - Split Screen -->
+<div class="min-h-screen flex">
+  <!-- Left Side - Welcome Section -->
+  <div class="hidden md:flex md:w-1/2 bg-orange-500 items-center justify-center p-12">
+    <div class="text-center text-white">
+      <!-- Logo/Icon -->
+      <div class="mb-6">
+        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Welcome Text -->
+      <h1 class="text-4xl font-bold mb-4">תכנן את העבודה,<br />ואז בצע אותה.</h1>
+      <p class="text-lg text-orange-100 max-w-md mx-auto">
+        לזה קיום ומחודד להעביר משימות מהיעוד לשלושה, ההתחייבות לשלושה. התחבר כדי למידע.
+      </p>
+    </div>
+  </div>
+
+  <!-- Right Side - Login Form -->
+  <div class="w-full md:w-1/2 flex items-center justify-center bg-white px-8 py-12">
+    <div class="w-full max-w-md">
+      <!-- Header -->
+      <div class="mb-8 text-center">
+        <h1 class="text-3xl font-bold text-gray-900 mb-4">ברוך שובך</h1>
+        <p class="text-sm text-gray-600">התחבר כדי להמשיך לעבודה שלך</p>
+      </div>
+
+      <!-- Login Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Email Field -->
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-3 text-right">
+            דוא"ל
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            dir="ltr"
+            class="w-full px-4 py-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-left"
+            [class.border-red-500]="emailControl.invalid && emailControl.touched"
+            placeholder="alice@example.com"
+            autocomplete="email"
+          />
+          @if (emailControl.invalid && emailControl.touched) {
+            <p class="mt-2 text-xs text-red-600 text-right">
+              @if (emailControl.hasError('required')) {
+                שדה חובה
+              } @else if (emailControl.hasError('email')) {
+                כתובת דוא"ל לא תקינה
+              }
+            </p>
+          }
+        </div>
+
+        <!-- Password Field -->
+        <div class="mb-8">
+          <label for="password" class="block text-sm font-medium text-gray-700 mb-3 text-right">
+            סיסמה
+          </label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            dir="ltr"
+            class="w-full px-4 py-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-left"
+            [class.border-red-500]="passwordControl.invalid && passwordControl.touched"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          @if (passwordControl.invalid && passwordControl.touched) {
+            <p class="mt-2 text-xs text-red-600 text-right">
+              @if (passwordControl.hasError('required')) {
+                שדה חובה
+              } @else if (passwordControl.hasError('minlength')) {
+                הסיסמה חייבת להכיל לפחות 3 תווים
+              }
+            </p>
+          }
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading()"
+          class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-4 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        >
+          @if (isLoading()) {
+            <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          }
+          <span>← התחברות</span>
+        </button>
+      </form>
+
+      <!-- Demo Credentials -->
+      <div class="mt-10 pt-8 border-t border-gray-200">
+        <p class="text-xs text-gray-500 text-center mb-4">חשבונות לדוגמה:</p>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            (click)="fillDemoCredentials('alice')"
+            class="flex-1 px-3 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+          >
+            Alice
+          </button>
+          <button
+            type="button"
+            (click)="fillDemoCredentials('bob')"
+            class="flex-1 px-3 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+          >
+            Bob
+          </button>
+        </div>
+        <p class="text-xs text-gray-400 text-center mt-3" dir="ltr">
+          alice@example.com / alice123
+        </p>
+      </div>
+
+      <!-- Footer -->
+      <p class="text-center text-xs text-gray-500 mt-10">
+        InfraEdge Task Management © 2026
+      </p>
+    </div>
+  </div>
+</div>

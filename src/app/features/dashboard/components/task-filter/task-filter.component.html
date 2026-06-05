@@ -1,0 +1,36 @@
+<!-- Task Filter -->
+<div class="flex items-center gap-2">
+  <!-- Label -->
+  <span class="text-sm text-gray-500 ml-1">{{ BOARD_LABELS.FILTER_LABEL }}</span>
+
+  <!-- All -->
+  <button
+    type="button"
+    (click)="selectAll()"
+    [class]="
+      'px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ' +
+      (selectedPriority() === null
+        ? 'bg-gray-900 text-white border-gray-900'
+        : 'bg-white text-gray-600 border-gray-300 hover:border-gray-400')
+    "
+  >
+    {{ BOARD_LABELS.FILTER_ALL }}
+  </button>
+
+  <!-- Priority pills -->
+  @for (priority of priorities; track priority) {
+    <button
+      type="button"
+      (click)="selectPriority(priority)"
+      [class]="
+        'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ' +
+        (selectedPriority() === priority
+          ? 'bg-gray-900 text-white border-gray-900'
+          : 'bg-white text-gray-600 border-gray-300 hover:border-gray-400')
+      "
+    >
+      <span [class]="'inline-block w-1.5 h-1.5 rounded-full ' + getDotClass(priority)"></span>
+      {{ PRIORITY_LABELS[priority] }}
+    </button>
+  }
+</div>

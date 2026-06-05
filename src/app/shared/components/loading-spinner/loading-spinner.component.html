@@ -1,0 +1,17 @@
+<!-- Loading Spinner -->
+<div class="flex flex-col items-center justify-center gap-3">
+  <!-- Spinner -->
+  <div
+    [class]="
+      'animate-spin rounded-full border-blue-500 border-t-transparent ' +
+      getSizeClasses()
+    "
+    role="status"
+    aria-label="טוען..."
+  ></div>
+
+  <!-- Optional Message -->
+  @if (message) {
+    <p class="text-sm text-gray-600">{{ message }}</p>
+  }
+</div>

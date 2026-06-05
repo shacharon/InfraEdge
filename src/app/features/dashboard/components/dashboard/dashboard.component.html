@@ -1,0 +1,92 @@
+<!-- Dashboard Page -->
+<div class="min-h-screen bg-white">
+  <!-- Header -->
+  <header class="border-b border-gray-200 bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <!-- Title + brand (start / right in RTL) -->
+        <div class="flex items-center gap-4">
+          <span class="flex items-center gap-1.5 text-lg font-semibold text-gray-800" dir="ltr">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+            stack
+          </span>
+          <div class="h-9 w-px bg-gray-200"></div>
+          <div class="text-right">
+            <h1 class="text-xl font-bold text-gray-900">{{ BOARD_LABELS.TITLE }}</h1>
+            <p class="text-xs text-gray-500 mt-0.5">
+              {{ taskCount() }} משימות ב-3 עמודות
+            </p>
+          </div>
+        </div>
+
+        <!-- Actions (end / left in RTL) -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            (click)="openCreate()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-lg transition-colors"
+          >
+            <span class="text-base leading-none">+</span>
+            <span>{{ BOARD_LABELS.NEW_TASK }}</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="onLogout()"
+            title="התנתק"
+            class="w-9 h-9 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold flex items-center justify-center hover:bg-orange-200 transition-colors"
+          >
+            {{ userInitials() || '?' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-6">
+    <!-- Toolbar -->
+    <div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
+      <!-- Priority filter (start / right) -->
+      <app-task-filter />
+
+      <!-- Search (end / left) -->
+      <div class="relative w-full sm:w-72">
+        <span class="absolute inset-y-0 left-3 flex items-center text-gray-400 pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+        </span>
+        <input
+          type="text"
+          (input)="onSearch($event)"
+          [placeholder]="BOARD_LABELS.SEARCH_PLACEHOLDER"
+          class="w-full pr-4 pl-9 py-2 text-sm text-right border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-400 focus:border-orange-400"
+        />
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <!-- Loading State -->
+      <div class="flex items-center justify-center py-20">
+        <app-loading-spinner size="lg" message="טוען משימות..." />
+      </div>
+    } @else {
+      <!-- Kanban Board -->
+      <app-kanban-board
+        (editTask)="openEdit($event)"
+        (addTask)="openCreate($event)"
+      />
+    }
+  </main>
+</div>
+
+<!-- Task Form Modal -->
+@if (isModalOpen()) {
+  <app-task-form-modal
+    [task]="editingTask()"
+    [defaultStatus]="modalStatus()"
+    (closed)="closeModal()"
+  />
+}

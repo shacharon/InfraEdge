@@ -1,0 +1,57 @@
+<!-- Task Card -->
+<div
+  [class]="
+    'bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer overflow-hidden ' +
+    getAccentClass()
+  "
+  (click)="onClick()"
+  role="button"
+  tabindex="0"
+  (keydown.enter)="onClick()"
+>
+  <div class="p-4">
+    <!-- Task Title -->
+    <h3 class="text-sm font-semibold text-gray-900 mb-2 text-right leading-snug">
+      {{ task.title }}
+    </h3>
+
+    <!-- Priority Badge -->
+    <div class="flex items-center justify-end gap-1.5">
+      <span [class]="'text-xs font-medium ' + getPriorityTextClass()">
+        {{ PRIORITY_LABELS[task.priority] }}
+      </span>
+      <span [class]="'inline-block w-1.5 h-1.5 rounded-full ' + getPriorityDotClass()"></span>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="border-t border-dashed border-gray-200"></div>
+
+  <!-- Action Row -->
+  <div class="flex items-center justify-between px-4 py-2.5">
+    <!-- Delete -->
+    <button
+      type="button"
+      (click)="$event.stopPropagation(); onDelete()"
+      class="text-gray-400 hover:text-red-500 transition-colors p-1 -m-1"
+      aria-label="מחק משימה"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+      </svg>
+    </button>
+
+    <!-- Status Dropdown -->
+    <select
+      [value]="task.status"
+      (click)="$event.stopPropagation()"
+      (change)="onStatusChange($event)"
+      class="text-xs font-medium text-gray-600 bg-gray-50 border border-gray-200 rounded-md px-2 py-1 focus:outline-none focus:ring-1 focus:ring-orange-400 cursor-pointer"
+    >
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ COLUMN_TITLES[status] }}</option>
+      }
+    </select>
+  </div>
+</div>
