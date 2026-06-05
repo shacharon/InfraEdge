@@ -4,24 +4,7 @@
 
 ---
 
-## 📋 TL;DR
 
-**What:** Hebrew RTL task management dashboard with authentication, Kanban board, and priority filtering.
-
-**Tech Stack:** Angular 21 · TypeScript 5.9 · Tailwind CSS 4 · Signals · Vitest · Playwright
-
-**Architecture:** Signal-based state management, smart/dumb components, SOLID principles, AAA testing pattern.
-
-**Key Features:**
-- ✅ Authentication with token-based auth
-- ✅ Kanban board (To Do, In Progress, Done)
-- ✅ Create, update, delete tasks
-- ✅ Filter by priority (reactive, instant)
-- ✅ RTL Hebrew interface
-- ✅ Toast notifications
-- ✅ Loading & error states
-
-**📚 Full Architecture Documentation:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ---
 
@@ -58,6 +41,26 @@ Password: bob123
 ```
 
 ---
+
+## 📋 TL;DR
+
+**What:** Hebrew RTL task management dashboard with authentication, Kanban board, and priority filtering.
+
+**Tech Stack:** Angular 21 · TypeScript 5.9 · Tailwind CSS 4 · Signals · Vitest · Playwright
+
+**Architecture:** Signal-based state management, smart/dumb components, SOLID principles, AAA testing pattern.
+
+**Key Features:**
+- ✅ Authentication with token-based auth
+- ✅ Kanban board (To Do, In Progress, Done)
+- ✅ Create, update, delete tasks
+- ✅ Filter by priority (reactive, instant)
+- ✅ RTL Hebrew interface
+- ✅ Toast notifications
+- ✅ Loading & error states
+
+**📚 Full Architecture Documentation:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
 
 ## 📜 Available Scripts
 
