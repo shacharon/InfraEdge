@@ -1,12 +1,6 @@
 # InfraEdge - מערכת ניהול משימות
 
-> Task Management Dashboard with Kanban Board | Angular 21 + Signals + Tailwind CSS
 
----
-
-
-
----
 
 ## 🚀 Quick Start
 
@@ -39,8 +33,7 @@ Password: alice123
 Email: bob@example.com
 Password: bob123
 ```
-
----
+ 
 
 ## 📋 TL;DR
 
